@@ -9,7 +9,7 @@
 
 Use `scrape_flight_search` to compare flight options between airports. Search for accommodation separately with `scrape_hotel_search`.
 
-[Guide](https://scrapfly.io/blog/posts/how-to-scrape-goibibo-hotel-and-flight-prices) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/goibibo-scraper.md)
+[Extracted fields](#extracted-fields) · [Guide](https://scrapfly.io/blog/posts/how-to-scrape-goibibo-hotel-and-flight-prices) · [Python SDK](https://github.com/scrapfly/python-scrapfly) · [Live tests](https://github.com/scrapfly/scrapfly-scrapers/blob/ci-status/status/goibibo-scraper.md)
 
 ## Choose a function
 
@@ -32,6 +32,50 @@ poetry run python run.py scrape_flight_search '{"origin": "ORIGIN", "destination
 The command prints JSON to standard output. Add `> result.json` to save it. A single call can fetch multiple pages and use [API credits](https://scrapfly.io/pricing). Only request data you have permission to access.
 
 If the command reports a missing argument, check the required inputs above. To test the launcher without sending requests, run `python -m unittest -v test_preview`.
+
+## Extracted fields
+
+Each JSON Schema lists common fields. A page may omit some of them.
+
+### `scrape_flight_search`
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "flight_number": {"type": ["string", "null"]},
+      "airline_name": {"type": ["string", "null"]},
+      "origin_code": {"type": ["string", "null"]},
+      "destination_code": {"type": ["string", "null"]},
+      "fare": {"type": ["number", "null"]},
+      "legs": {"type": "array", "items": {"type": "object"}}
+    }
+  }
+}
+```
+
+<details>
+<summary><code>scrape_hotel_search</code> · id, name, sold_out, images</summary>
+
+```json
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {"type": ["string", "null"]},
+      "name": {"type": ["string", "null"]},
+      "sold_out": {"type": "boolean"},
+      "images": {"type": "array", "items": {"type": "string"}},
+      "amenities": {"type": "array", "items": {"type": "string"}}
+    }
+  }
+}
+```
+
+</details>
 
 ## Source
 
